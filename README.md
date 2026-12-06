@@ -16,7 +16,11 @@ A single-page, mobile-first knowledge app for people whose cholesterol or blood 
 All data stays in the browser (localStorage). No backend, no tracking.
 
 ## Deploy
-Plain static file — works on GitHub Pages or Cloudflare Workers/Pages (static assets). Just serve `index.html`.
+The app is `public/index.html`, served as Cloudflare Workers static assets (`wrangler.jsonc`).
+
+Cloudflare dashboard → Workers & Pages → Create → Import a repository → `CholesApp` → Deploy (no build command needed). Every push to `main` redeploys automatically.
+
+Custom domain: Worker `cholesapp` → Settings → Domains & Routes → Add → Custom domain → `choles.listedin.org`.
 
 ## Disclaimer
 Educational information only, not medical advice. See a doctor if LDL ≥ 4.9 mmol/L, fasting glucose ≥ 7.0 mmol/L, TG ≥ 4.5 mmol/L, or you have heart disease, diabetes or a strong family history.
