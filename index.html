@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CholesApp – Fight Cholesterol & Sugar Naturally</title>
+<meta name="description" content="CholesApp: info cards, daily tips and a 12-week plan to lower LDL, raise HDL, cut triglycerides and keep blood sugar healthy – before medication.">
+<style>
+:root{
+  --bg:#fff8f0;--card:#ffffff;--ink:#2b2d42;--muted:#6b6f80;--line:#eadfd3;
+  --ldl:#e63946;--hdl:#2a9d8f;--tg:#f4a261;--tc:#7b5ea7;--sug:#e9c46a;--ok:#2a9d8f;--warn:#f4a261;--bad:#e63946;
+  --accent:#264653;--r:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#264653,#2a9d8f);color:#fff;padding:22px 18px 18px;border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.5px}
+header h1 span{display:inline-block;transform:rotate(-8deg)}
+header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 90px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:12px 2px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{display:none;animation:fade .25s}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:1.3rem;margin:14px 0 6px}
+h3{margin:0 0 6px;font-size:1.08rem}
+.lead{color:var(--muted);margin:0 0 12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 3px 0 var(--line)}
+.card.flip{cursor:pointer}
+.card .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;margin-bottom:6px}
+.card ul{margin:6px 0 0;padding-left:18px}
+.card li{margin:3px 0}
+.more{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.card.open .more{display:block}
+.hint{font-size:.78rem;color:var(--muted);margin-top:6px}
+.band{display:flex;border-radius:10px;overflow:hidden;font-size:.72rem;font-weight:700;color:#fff;margin:8px 0}
+.band div{padding:5px 4px;text-align:center;flex:1}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:.78rem;color:var(--muted)}
+.tipbox{background:linear-gradient(135deg,#fff,#fdf1e3);border:3px solid var(--tg);border-radius:24px;padding:20px;text-align:center}
+.tipbox .emoji{font-size:3rem}
+.tipbox .t{font-size:1.15rem;font-weight:700;margin:8px 0}
+.btn{border:none;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer;font-size:.92rem}
+.btn.alt{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{font-size:.85rem;font-weight:600}
+input,select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:100%;background:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.res{margin-top:12px;display:grid;gap:8px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-weight:700;font-size:.8rem}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}.info{background:#8d99ae}
+.week{display:flex;gap:10px;align-items:flex-start}
+.week input{width:22px;height:22px;flex:0 0 22px;margin-top:3px}
+.week.done h3{text-decoration:line-through;opacity:.6}
+.progress{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress div{height:100%;background:var(--hdl);width:0;transition:width .3s}
+.disc{background:#fff3cd;border:2px solid #f1d27a;border-radius:14px;padding:10px 14px;font-size:.85rem;margin:12px 0}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:.8rem;cursor:pointer}
+.filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ev{font-size:.72rem;font-weight:700;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;font-size:.88rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.swap .x{color:var(--bad)}.swap .y{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>🫀</span> CholesApp</h1>
+  <p>Lower LDL · Raise HDL · Tame triglycerides · Steady blood sugar — before medication.</p>
+</header>
+<div class="wrap">
+<nav id="nav">
+  <button data-s="today" class="on">💡 Today</button>
+  <button data-s="numbers">🎯 Targets</button>
+  <button data-s="check">🧮 My Numbers</button>
+  <button data-s="cards">🃏 Info Cards</button>
+  <button data-s="angles">🧭 Angles</button>
+  <button data-s="ideas">🚀 Innovative</button>
+  <button data-s="hawker">🍜 Hawker Swaps</button>
+  <button data-s="shop">🛒 FairPrice List</button>
+  <button data-s="plan">📅 12-Week Plan</button>
+  <button data-s="about">ℹ️ About</button>
+</nav>
+
+<!-- TODAY -->
+<section id="today" class="on">
+  <h2>Tip of the day</h2>
+  <div class="tipbox">
+    <div class="emoji" id="tipEmoji">🥣</div>
+    <div class="ev" id="tipCat"></div>
+    <div class="t" id="tipText"></div>
+    <div id="tipWhy" class="lead"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn alt" id="prevTip">◀ Prev</button>
+      <button class="btn" id="nextTip">Next ▶</button>
+    </div>
+    <div class="hint" id="tipNum"></div>
+  </div>
+  <h2>Today's 5-point checklist</h2>
+  <div class="card" id="dailyList"></div>
+  <div class="disc">⚠️ CholesApp is for education only. It doesn't replace your doctor. Get your numbers checked, and see a doctor promptly if LDL is ≥ 4.9 mmol/L, if fasting glucose is ≥ 7.0 mmol/L, or if you have chest pain, breathlessness or a strong family history of early heart disease.</div>
+</section>
+
+<!-- TARGETS -->
+<section id="numbers">
+  <h2>Know your targets</h2>
+  <p class="lead">Bands below follow the reference ranges used in Singapore (MOH CPG / SGH). Your personal target depends on your overall heart risk — your doctor may set a lower one.</p>
+  <div class="grid" id="targetCards"></div>
+  <h2>Useful ratios</h2>
+  <div class="card">
+    <table>
+      <tr><th>Ratio</th><th>How</th><th>Aim</th><th>Why it matters</th></tr>
+      <tr><td><b>Non-HDL</b></td><td>Total − HDL</td><td>&lt; 3.4 mmol/L</td><td>All the "bad" particles together; still accurate when TG is high</td></tr>
+      <tr><td><b>TC / HDL</b></td><td>Total ÷ HDL</td><td>&lt; 4 (ideal &lt; 3.5)</td><td>Overall balance of bad vs good</td></tr>
+      <tr><td><b>TG / HDL</b></td><td>TG ÷ HDL (mmol)</td><td>&lt; 0.9 (≈ &lt; 2 in mg/dL)</td><td>A rough flag for insulin resistance</td></tr>
+    </table>
+  </div>
+  <h2>Ask your doctor about</h2>
+  <div class="grid">
+    <div class="card"><h3>🧬 ApoB</h3>Counts the actual number of bad particles. Can be high even when LDL looks "OK" — common with high TG or belly fat.</div>
+    <div class="card"><h3>🧬 Lp(a)</h3>Mostly genetic, barely moved by diet. Testing it <b>once in a lifetime</b> tells you if you need to be stricter on everything else.</div>
+    <div class="card"><h3>🩻 CAC score</h3>A low-dose CT calcium score can help decide, for borderline-risk people, whether lifestyle alone is enough.</div>
+    <div class="card"><h3>🩸 Fasting insulin / HOMA-IR</h3>Shows insulin resistance years before sugar rises. Pairs well with your TG/HDL ratio.</div>
+  </div>
+</section>
+
+<!-- CHECK -->
+<section id="check">
+  <h2>Check & log my numbers</h2>
+  <p class="lead">Type in your blood test results. Saved only on this device.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><label>Units:</label>
+      <select id="unit" style="width:auto"><option value="mmol">mmol/L (Singapore)</option><option value="mg">mg/dL</option></select></div>
+    <div class="form">
+      <div><label>Date</label><input type="date" id="fDate"></div>
+      <div><label>Total chol.</label><input type="number" step="0.01" id="fTC"></div>
+      <div><label>LDL</label><input type="number" step="0.01" id="fLDL"></div>
+      <div><label>HDL</label><input type="number" step="0.01" id="fHDL"></div>
+      <div><label>Triglycerides</label><input type="number" step="0.01" id="fTG"></div>
+      <div><label>Fasting glucose</label><input type="number" step="0.01" id="fFPG"></div>
+      <div><label>HbA1c (%)</label><input type="number" step="0.1" id="fA1c"></div>
+      <div><label>Waist (cm)</label><input type="number" step="1" id="fWaist"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="evalBtn">Check</button>
+      <button class="btn alt" id="saveBtn">Save to log</button>
+    </div>
+    <div class="res" id="results"></div>
+  </div>
+  <h2>My log</h2>
+  <div class="card" id="logBox"><span class="hint">No entries yet.</span></div>
+</section>
+
+<!-- CARDS -->
+<section id="cards">
+  <h2>Info pack cards</h2>
+  <p class="lead">Tap a card to flip open the details.</p>
+  <div class="grid" id="infoCards"></div>
+</section>
+
+<!-- ANGLES -->
+<section id="angles">
+  <h2>Every angle of attack</h2>
+  <p class="lead">Each lever works differently, so stacking several beats one done perfectly. Filter by what you want to move.</p>
+  <div class="filter" id="angleFilter"></div>
+  <div class="grid" id="angleCards"></div>
+</section>
+
+<!-- IDEAS -->
+<section id="ideas">
+  <h2>Innovative & smart ideas</h2>
+  <p class="lead">Beyond "eat less fat" — newer, practical and data-driven ways to win.</p>
+  <div class="grid" id="ideaCards"></div>
+  <h2>Supplements — handle with care</h2>
+  <div class="grid" id="suppCards"></div>
+</section>
+
+<!-- HAWKER -->
+<section id="hawker">
+  <h2>Hawker & kopitiam swaps</h2>
+  <p class="lead">Small swaps eaten often beat big changes you can't keep.</p>
+  <div class="card" id="swapList"></div>
+  <h2>Plate rule</h2>
+  <div class="card">
+    <div class="band"><div style="background:#2a9d8f;flex:2">½ Veg & fruit</div><div style="background:#e9c46a">¼ Whole grains</div><div style="background:#e76f51">¼ Protein</div></div>
+    Follows HPB's <b>My Healthy Plate</b>. Eat in this order: <b>veg → protein → rice</b> to blunt the sugar spike. Look for the <b>Healthier Choice Symbol</b> on packaged food.
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <h2>FairPrice shopping list</h2>
+  <p class="lead">Good items to put in your NTUC FairPrice basket. Product names are examples; stock and recipes change, so always check the label. Tick items as you shop. Your ticks are saved.</p>
+  <div class="card" style="border-color:var(--hdl)"><b>3 label rules in the aisle</b><ul>
+    <li>Look for the <b>Healthier Choice Symbol</b>, especially "Lower in Saturated Fat", "Higher in Wholegrains" and "Lower in Sugar".</li>
+    <li>Check saturated fat: under 1.5 g per 100 g is low. Skip anything with "partially hydrogenated" oil.</li>
+    <li>Words like "multigrain", "7-grain" or "enriched" don't mean wholegrain. Look for <b>whole</b>meal, <b>whole</b>grain or <b>whole</b>wheat.</li></ul></div>
+  <div class="row" style="margin:10px 0"><button class="btn alt" id="shopClear">Clear ticks</button><span class="hint" id="shopCount"></span></div>
+  <div class="grid" id="shopCards"></div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <h2>12-week "Lab Sprint"</h2>
+  <p class="lead">One new habit per week; keep the old ones. Retest your lipids & sugar after week 12 and compare in My Numbers.</p>
+  <div class="progress"><div id="prog"></div></div>
+  <p class="hint" id="progTxt"></p>
+  <div class="grid" id="weeks"></div>
+  <div class="row" style="margin-top:12px"><button class="btn alt" id="resetPlan">Reset plan</button></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About CholesApp</h2>
+  <div class="card">
+    <p>Built for people whose cholesterol or blood sugar is creeping up but who are <b>not yet on medication</b>. Lifestyle changes typically drop LDL by 10–30% depending on how many levers are stacked — enough for many people to reach target or delay medication. If after ~3 months of solid effort your numbers are still above your doctor's target, medication is not a failure — it's the next tool.</p>
+    <h3>When lifestyle alone is not enough — see a doctor</h3>
+    <ul>
+      <li>LDL ≥ 4.9 mmol/L (possible familial hypercholesterolaemia — family screening matters)</li>
+      <li>Diabetes, kidney disease, or known heart / stroke disease</li>
+      <li>Fasting glucose ≥ 7.0 mmol/L or HbA1c ≥ 7.0%</li>
+      <li>Triglycerides ≥ 4.5 mmol/L (pancreatitis risk at very high levels)</li>
+      <li>Parent or sibling with heart attack before 55 (men) / 65 (women)</li>
+    </ul>
+    <h3>Key references</h3>
+    <ul>
+      <li>MOH ACE Clinical Guidance: <i>Lipid management – focus on cardiovascular risk</i> (Dec 2023)</li>
+      <li>MOH ACE: <i>Managing pre-diabetes</i> (2021); HealthHub / HealthXchange prediabetes pages</li>
+      <li>MOH CPG Lipids 2006 reference bands (via SGH)</li>
+      <li>Jenkins DJ et al. Portfolio diet RCT, JAMA 2011</li>
+      <li>HPB My Healthy Plate & Healthier Choice Symbol</li>
+    </ul>
+  </div>
+  <div class="disc">Educational information only — not medical advice. Always check with your doctor or pharmacist before starting supplements, especially if you take other medicines, are pregnant, or have liver/kidney conditions.</div>
+</section>
+</div>
+<footer>CholesApp v1.1.0 · 2026 · built by MohdR</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));window.scrollTo(0,0);
+});
+
+/* ---------- TARGETS ---------- */
+const targets=[
+ {k:'LDL',name:'LDL "bad" cholesterol',c:'var(--ldl)',emoji:'🔴',goal:'< 2.6 mmol/L (lower if higher risk)',
+  bands:[['<2.6','Optimal','#2a9d8f'],['2.6–3.3','Near optimal','#8ab17d'],['3.4–4.0','Borderline','#e9c46a'],['4.1–4.8','High','#f4a261'],['≥4.9','Very high','#e63946']],
+  note:'Main driver of artery plaque. Lifetime exposure matters — lower for longer is better.'},
+ {k:'HDL',name:'HDL "good" cholesterol',c:'var(--hdl)',emoji:'🟢',goal:'≥ 1.0 (men) · ≥ 1.3 (women) · ≥ 1.6 protective',
+  bands:[['<1.0','Low','#e63946'],['1.0–1.5','Desirable','#e9c46a'],['≥1.6','High (good)','#2a9d8f']],
+  note:'Carries cholesterol back to the liver. Raised by exercise, quitting smoking and losing belly fat — not by pills.'},
+ {k:'TG',name:'Triglycerides',c:'var(--tg)',emoji:'🟠',goal:'< 1.7 mmol/L',
+  bands:[['<1.7','Optimal','#2a9d8f'],['1.7–2.2','Borderline','#e9c46a'],['2.3–4.4','High','#f4a261'],['≥4.5','Very high','#e63946']],
+  note:'Blood fat that responds fastest to sugar, refined carbs and alcohol cuts — often drops within weeks.'},
+ {k:'TC',name:'Total cholesterol',c:'var(--tc)',emoji:'🟣',goal:'< 5.2 mmol/L',
+  bands:[['<5.2','Desirable','#2a9d8f'],['5.2–6.1','Borderline','#e9c46a'],['≥6.2','High','#e63946']],
+  note:'A rough overall number. Look at LDL, HDL and ratios for the real story.'},
+ {k:'FPG',name:'Fasting glucose',c:'var(--sug)',emoji:'🟡',goal:'< 6.1 mmol/L (ideally < 5.6)',
+  bands:[['<6.1','Normal','#2a9d8f'],['6.1–6.9','Pre-diabetes','#f4a261'],['≥7.0','Diabetes range','#e63946']],
+  note:'Singapore uses 6.1–6.9 for impaired fasting glucose. 5.6–6.0 is an early-warning zone worth acting on.'},
+ {k:'A1c',name:'HbA1c (3-month sugar)',c:'var(--sug)',emoji:'🟡',goal:'< 5.7%',
+  bands:[['<5.7','Normal','#2a9d8f'],['5.7–6.0','Watch zone','#e9c46a'],['6.1–6.9','Pre-diabetes','#f4a261'],['≥7.0','Diabetes range','#e63946']],
+  note:'Average sugar over ~3 months. Every 0.1% down counts.'}
+];
+$('#targetCards').innerHTML=targets.map(t=>`<div class="card"><span class="tag" style="background:${t.c}">${t.emoji} ${t.k}</span><h3>${t.name}</h3>
+<div><b>Aim:</b> ${t.goal}</div><div class="band">${t.bands.map(b=>`<div style="background:${b[2]}">${b[0]}<br>${b[1]}</div>`).join('')}</div><div class="hint">${t.note}</div></div>`).join('');
+
+/* ---------- CHECKER ---------- */
+const conv={TC:38.67,LDL:38.67,HDL:38.67,TG:88.57,FPG:18};
+function band(k,v){ // v in mmol
+  const r={LDL:[[2.6,'Optimal','ok'],[3.4,'Near optimal','ok'],[4.1,'Borderline high','warn'],[4.9,'High','bad'],[1e9,'Very high – see doctor','bad']],
+    TC:[[5.2,'Desirable','ok'],[6.2,'Borderline high','warn'],[1e9,'High','bad']],
+    TG:[[1.7,'Optimal','ok'],[2.3,'Borderline high','warn'],[4.5,'High','bad'],[1e9,'Very high – see doctor','bad']],
+    FPG:[[5.6,'Normal','ok'],[6.1,'Normal but early warning','warn'],[7.0,'Pre-diabetes range','bad'],[1e9,'Diabetes range – see doctor','bad']],
+    A1c:[[5.7,'Normal','ok'],[6.1,'Watch zone','warn'],[7.0,'Pre-diabetes range','bad'],[1e9,'Diabetes range – see doctor','bad']]};
+  if(k==='HDL') return v<1.0?['Low – work on it','bad']:v<1.6?['Desirable','ok']:['High – protective','ok'];
+  for(const [lim,l,c] of r[k]) if(v<lim) return [l,c];
+}
+function readForm(){
+  const u=$('#unit').value, g=id=>parseFloat($(id).value);
+  const m=(k,id)=>{const v=g(id);return isNaN(v)?null:(u==='mg'&&conv[k]?v/conv[k]:v)};
+  return {date:$('#fDate').value||new Date().toISOString().slice(0,10),TC:m('TC','#fTC'),LDL:m('LDL','#fLDL'),HDL:m('HDL','#fHDL'),TG:m('TG','#fTG'),FPG:m('FPG','#fFPG'),A1c:isNaN(g('#fA1c'))?null:g('#fA1c'),waist:isNaN(g('#fWaist'))?null:g('#fWaist')};
+}
+const fx=v=>v==null?'–':(+v).toFixed(2);
+function evaluate(){
+  const d=readForm(),out=[];
+  const lab={TC:'Total chol.',LDL:'LDL',HDL:'HDL',TG:'Triglycerides',FPG:'Fasting glucose',A1c:'HbA1c'};
+  for(const k of ['LDL','HDL','TG','TC','FPG','A1c']) if(d[k]!=null){const [l,c]=band(k,d[k]);out.push(`<div><b>${lab[k]}</b> ${fx(d[k])}${k==='A1c'?'%':' mmol/L'} <span class="pill ${c}">${l}</span></div>`)}
+  if(d.TC!=null&&d.HDL){const nh=d.TC-d.HDL,r=d.TC/d.HDL;
+    out.push(`<div><b>Non-HDL</b> ${fx(nh)} <span class="pill ${nh<3.4?'ok':nh<4.1?'warn':'bad'}">${nh<3.4?'On target':'Above 3.4'}</span></div>`);
+    out.push(`<div><b>TC/HDL ratio</b> ${r.toFixed(1)} <span class="pill ${r<4?'ok':r<5?'warn':'bad'}">${r<3.5?'Excellent':r<4?'Good':r<5?'Fair':'High'}</span></div>`)}
+  if(d.TG!=null&&d.HDL){const q=d.TG/d.HDL;out.push(`<div><b>TG/HDL ratio</b> ${q.toFixed(2)} <span class="pill ${q<0.9?'ok':'warn'}">${q<0.9?'Low insulin-resistance signal':'Possible insulin resistance – focus on carbs & activity'}</span></div>`)}
+  if(d.waist!=null)out.push(`<div><b>Waist</b> ${d.waist} cm <span class="pill info">Asian cut-offs: men &lt; 90, women &lt; 80</span></div>`);
+  // focus suggestions
+  const f=[];
+  if(d.LDL>=3.4)f.push('LDL: start the Portfolio stack (Angles → LDL) and cut saturated fat/santan.');
+  if(d.HDL!=null&&d.HDL<1.0)f.push('HDL: add brisk cardio 150+ min/week and lose belly fat.');
+  if(d.TG>=1.7)f.push('TG: cut sweet drinks, white rice portions and alcohol first — fastest win.');
+  if(d.FPG>=5.6||d.A1c>=5.7)f.push('Sugar: post-meal 10-min walks, veg-first eating, and 2x/week strength training.');
+  if(d.LDL>=4.9)f.push('⚠️ LDL ≥ 4.9: please see a doctor — check for familial hypercholesterolaemia.');
+  if(f.length)out.push(`<div class="card" style="border-color:var(--hdl)"><b>Your focus:</b><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
+  $('#results').innerHTML=out.join('')||'<span class="hint">Enter at least one value.</span>';
+  return d;
+}
+$('#evalBtn').onclick=evaluate;
+$('#saveBtn').onclick=()=>{const d=evaluate();const log=store.get('chol_log',[]);log.push(d);log.sort((a,b)=>a.date.localeCompare(b.date));store.set('chol_log',log);renderLog()};
+function renderLog(){
+  const log=store.get('chol_log',[]);
+  if(!log.length){$('#logBox').innerHTML='<span class="hint">No entries yet.</span>';return}
+  const first=log[0],last=log[log.length-1];
+  const delta=k=>(first[k]!=null&&last[k]!=null&&log.length>1)?`${last[k]-first[k]>0?'▲':'▼'} ${Math.abs(last[k]-first[k]).toFixed(2)}`:'';
+  $('#logBox').innerHTML=`<div style="overflow-x:auto"><table><tr><th>Date</th><th>TC</th><th>LDL</th><th>HDL</th><th>TG</th><th>FPG</th><th>A1c</th><th></th></tr>
+  ${log.map((r,i)=>`<tr><td>${r.date}</td><td>${fx(r.TC)}</td><td>${fx(r.LDL)}</td><td>${fx(r.HDL)}</td><td>${fx(r.TG)}</td><td>${fx(r.FPG)}</td><td>${r.A1c??'–'}</td><td><button class="btn alt" style="padding:2px 8px" onclick="delLog(${i})">✕</button></td></tr>`).join('')}
+  ${log.length>1?`<tr><th>Change</th><th>${delta('TC')}</th><th>${delta('LDL')}</th><th>${delta('HDL')}</th><th>${delta('TG')}</th><th>${delta('FPG')}</th><th>${delta('A1c')}</th><th></th></tr>`:''}</table></div>
+  <div class="hint">Values in mmol/L. Goal: LDL ▼, HDL ▲, TG ▼, sugar ▼.</div>`;
+}
+window.delLog=i=>{const l=store.get('chol_log',[]);l.splice(i,1);store.set('chol_log',l);renderLog()};
+renderLog();
+
+/* ---------- INFO CARDS ---------- */
+const info=[
+ {tag:'LDL',c:'var(--ldl)',t:'What is LDL & why fight it?',s:'LDL particles slip into artery walls and build plaque. The longer & higher your exposure, the higher the risk.',
+  m:['Each 1 mmol/L drop in LDL is linked with roughly a 20%+ lower risk of heart events.','Biggest dietary raisers: saturated fat (santan, ghee, butter, fatty meat, palm oil), trans fat, and excess weight.','Biggest dietary lowerers: soluble fibre, plant sterols, soy protein, nuts, unsaturated oils.']},
+ {tag:'LDL',c:'var(--ldl)',t:'The LDL "Big 5" food levers',s:'Each lowers LDL by roughly 3–10% alone. Stacked together (the Portfolio diet) trials show ~13–30%.',
+  m:['🌾 Soluble fibre 10–25 g/day: oats, barley, psyllium, beans, okra, brinjal.','🌻 Plant sterols ~2 g/day: fortified milk, yoghurt drinks or spreads.','🫘 Soy protein ~25 g/day: tofu, tau kwa, tempeh, soy milk (unsweetened).','🥜 Nuts 30–50 g/day: almonds, walnuts, peanuts (unsalted).','🫒 Swap saturated fat for olive, canola, rice bran or peanut oil.']},
+ {tag:'HDL',c:'var(--hdl)',t:'Raising HDL the real way',s:'HDL rises with movement and fitness. There is no proven pill or food that "boosts" it in a useful way.',
+  m:['Aerobic exercise 150–300 min/week (brisk walk, cycle, swim, pickleball!) can lift HDL by ~0.1 mmol/L.','Stopping smoking raises HDL within weeks.','Losing belly fat: every 3 kg lost ≈ small HDL rise.','Replace refined carbs with healthy fats (nuts, olive oil, fish).','Very low HDL plus high TG = classic insulin-resistance pattern — fix sugar & waist.']},
+ {tag:'TG',c:'var(--tg)',t:'Crushing triglycerides',s:'TG is the most diet-responsive number. Many people see 20–50% drops within 4–8 weeks.',
+  m:['Cut sugary drinks: teh, kopi with condensed milk, bubble tea, juices.','Smaller white rice/noodle portions; switch to brown rice or mix half-half.','Limit alcohol — even moderate drinking raises TG.','Eat oily fish 2x/week (salmon, sardines, mackerel, saba).','Lose 5–10% body weight — the single biggest TG lever.','Test after a 10–12 h fast if your doctor asks; a recent heavy meal inflates TG.']},
+ {tag:'TC',c:'var(--tc)',t:'Total cholesterol — read it right',s:'Total = LDL + HDL + (TG ÷ 2.2). A high total from high HDL is not the same as a high total from high LDL.',
+  m:['Always look at LDL, HDL and non-HDL.','TC/HDL under 4 is a good balance.','Non-HDL (TC − HDL) catches remnant particles from high TG.']},
+ {tag:'Sugar',c:'var(--sug)',t:'Why sugar & cholesterol are linked',s:'High insulin pushes the liver to make more TG and small, dense LDL particles while lowering HDL.',
+  m:['Pre-diabetes often shows first as high TG + low HDL.','Fixing sugar control usually improves the whole lipid panel.','Belly (visceral) fat is the bridge between the two problems.']},
+ {tag:'Sugar',c:'var(--sug)',t:'Keeping glucose steady',s:'Aim for gentle curves, not spikes. Order, timing and movement matter as much as what you eat.',
+  m:['Eat veg & protein before rice/noodles.','Walk 10–15 min after main meals.','Choose low-GI carbs: brown rice, oats, wholemeal, legumes.','Avoid drinking calories — the fastest spikes come from drinks.','Sleep 7–8 h: one bad night raises next-day insulin resistance.','Strength train 2x/week: muscle is your biggest sugar sink.']},
+ {tag:'Basics',c:'var(--accent)',t:'Fats: friend vs foe',s:'Type of fat matters more than total fat.',
+  m:['😀 Unsaturated: olive, canola, peanut oil; nuts, avocado, fish.','😐 Saturated: limit to <10% of calories — santan, ghee, butter, palm oil, fatty/processed meats, cheese.','☠️ Trans fat: avoid — some pastries, fried snacks, old-style margarine. Look for "partially hydrogenated".','🥚 Dietary cholesterol (eggs, prawns) matters less than saturated fat for most people — 1 egg/day is generally fine.']},
+ {tag:'Basics',c:'var(--accent)',t:'Testing smart',s:'Retest every ~3 months while you work on lifestyle, then yearly once on target.',
+  m:['Same lab, same time of day for fair comparison.','Avoid heavy meals & alcohol 24 h before.','Being sick or very stressed can shift numbers — retest if odd.','Track all results in "My Numbers".']}
+];
+$('#infoCards').innerHTML=info.map(i=>`<div class="card flip" onclick="this.classList.toggle('open')"><span class="tag" style="background:${i.c}">${i.tag}</span><h3>${i.t}</h3><div>${i.s}</div><div class="more"><ul>${i.m.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="hint">Tap to flip ↕</div></div>`).join('');
+
+/* ---------- ANGLES ---------- */
+const angles=[
+ {t:'🍽️ Diet: Portfolio stack',hit:['LDL'],ev:'Strong evidence',d:'Combine soluble fibre + sterols + soy + nuts daily. Combined effect far beyond any single food.'},
+ {t:'🧈 Saturated-fat swap',hit:['LDL'],ev:'Strong evidence',d:'Replace santan, ghee, butter & fatty meat with plant oils. Swap, don\'t just remove — replacing with refined carbs doesn\'t help.'},
+ {t:'🥤 Liquid sugar zero',hit:['TG','Sugar','HDL'],ev:'Strong evidence',d:'Sweet drinks are the #1 TG and sugar spiker. Go kosong / siew dai, plain water, unsweetened tea.'},
+ {t:'🏃 Cardio 150+ min/week',hit:['HDL','TG','Sugar'],ev:'Strong evidence',d:'Brisk walking, cycling, swimming, racquet sports. Spread across 5+ days.'},
+ {t:'🏋️ Strength 2x/week',hit:['Sugar','TG'],ev:'Strong evidence',d:'Muscle soaks up glucose. Squats, push-ups, resistance bands, gym machines.'},
+ {t:'⚖️ Lose 5–10% weight',hit:['LDL','HDL','TG','Sugar'],ev:'Strong evidence',d:'Especially waist. Hits every number at once. Asian waist targets: men < 90 cm, women < 80 cm.'},
+ {t:'🚭 Stop smoking / vaping',hit:['HDL'],ev:'Strong evidence',d:'Raises HDL and makes LDL less sticky. Call the HPB I Quit line for support.'},
+ {t:'🍷 Cut alcohol',hit:['TG','Sugar'],ev:'Strong evidence',d:'Alcohol is converted to TG in the liver. Even "moderate" amounts raise TG.'},
+ {t:'🐟 Oily fish 2x/week',hit:['TG','HDL'],ev:'Good evidence',d:'Salmon, sardines, mackerel, saba, ikan kembung. Steamed or grilled, not fried.'},
+ {t:'🌾 Whole grains & legumes',hit:['LDL','Sugar'],ev:'Good evidence',d:'Brown rice, oats, barley, dhal, chickpeas. Fibre slows sugar absorption and binds bile acids.'},
+ {t:'😴 Sleep 7–8 h',hit:['Sugar','TG'],ev:'Good evidence',d:'Short sleep raises hunger hormones and insulin resistance. Fixed bedtime, no screens 30 min before.'},
+ {t:'🧘 Manage stress',hit:['Sugar','LDL'],ev:'Moderate evidence',d:'Chronic stress raises cortisol & sugar and drives comfort eating. Try 5-min box breathing, prayer, walks in nature.'},
+ {t:'☕ Filtered coffee',hit:['LDL'],ev:'Good evidence',d:'Boiled, French-press & unfiltered coffee contain cafestol, which raises LDL. Paper-filtered or instant coffee is better.'},
+ {t:'🦠 Gut & fermented foods',hit:['LDL','Sugar'],ev:'Emerging',d:'Fibre-fed gut bacteria may improve cholesterol handling. Tempeh, yoghurt, kimchi — plus lots of fibre.'},
+ {t:'⏰ Time-restricted eating',hit:['TG','Sugar'],ev:'Emerging / mixed',d:'Eating within ~10 hours and stopping 3 h before bed helps some people with weight & TG. Not for everyone.'}
+];
+const tags=['All','LDL','HDL','TG','Sugar'];let aSel='All';
+function renderAngles(){
+  $('#angleFilter').innerHTML=tags.map(t=>`<button class="${t===aSel?'on':''}" onclick="aSel='${t}';renderAngles()">${t}</button>`).join('');
+  const col={LDL:'var(--ldl)',HDL:'var(--hdl)',TG:'var(--tg)',Sugar:'var(--sug)'};
+  $('#angleCards').innerHTML=angles.filter(a=>aSel==='All'||a.hit.includes(aSel)).map(a=>`<div class="card"><h3>${a.t}</h3><div>${a.hit.map(h=>`<span class="tag" style="background:${col[h]}">${h}</span>`).join(' ')} <span class="ev">· ${a.ev}</span></div><div>${a.d}</div></div>`).join('');
+}
+window.renderAngles=renderAngles;renderAngles();
+
+/* ---------- IDEAS ---------- */
+const ideas=[
+ ['📈','Run it like a 12-week experiment','Treat your body like an A/B test: baseline blood test → 12 weeks of 3–4 stacked changes → retest. Log it in My Numbers. Data beats guesswork.'],
+ ['📟','14-day CGM "spike hunt"','A continuous glucose monitor (sold in SG pharmacies/online) shows which foods spike YOU. Your nasi lemak may be fine but your chapati may not. Then keep only the swaps that matter.'],
+ ['🚶','The "glucose sink" walk','Just 10–15 min of walking within 30 min after eating can noticeably flatten the post-meal spike. Make it a family after-dinner ritual.'],
+ ['🪜','Exercise snacks','1–2 min of stair climbing or squats every hour of sitting. Small bursts improve insulin sensitivity — great for desk days.'],
+ ['🥗','Food-order hack','Veg first, protein second, carbs last. Same meal, smaller glucose spike.'],
+ ['🥄','Psyllium before the big meal','1 tsp–1 tbsp psyllium husk in water before lunch/dinner adds soluble fibre for LDL and slows sugar. Drink plenty of water; separate from medicines by 2 h.'],
+ ['🍚','The 50/50 rice rule','Mix brown rice or barley 50/50 with white rice. Cook a batch on weekends; cooling & reheating rice raises resistant starch too.'],
+ ['🛒','Healthier Choice Symbol cart audit','Once a month, scan your pantry and swap 3 items for HCS versions (oils, bread, drinks, sauces).'],
+ ['🧪','Know your genetic cards','Test Lp(a) once, and ApoB if TG is high. If Lp(a) is high, you know to be extra strict — early knowledge is power.'],
+ ['👨‍👩‍👧','Family challenge','Make it a team sport: shared step goal, kosong-drink week, family pickleball. Lipid problems run in families — screen relatives too.'],
+ ['🔗','Habit stacking','Tie new habits to old ones: sterol yoghurt drink with morning kopi; handful of nuts after Zohor/lunch; walk after dinner.'],
+ ['🫘','Soy swap days','2–3 days a week swap meat for tofu, tempeh or tau kwa. Double win: soy protein in, saturated fat out.'],
+ ['🧂','Sauce discipline','Ask for sauce/gravy on the side; skip the extra santan curry ladle. Much of the hidden fat is in the gravy.'],
+ ['📵','Kitchen-closed hour','Set a fixed "kitchen closed" time (e.g. 8:30 pm). Late snacking hits TG and next-morning glucose.']
+];
+$('#ideaCards').innerHTML=ideas.map(i=>`<div class="card"><h3>${i[0]} ${i[1]}</h3><div>${i[2]}</div></div>`).join('');
+const supp=[
+ ['Plant sterol/stanol products','✅ Good evidence','~2 g/day lowers LDL by about 6–10%. Best as fortified foods with a meal.'],
+ ['Psyllium husk','✅ Good evidence','Soluble fibre supplement; modest LDL drop and better sugar control. Increase slowly to avoid bloating.'],
+ ['Oat beta-glucan','✅ Good evidence','≥3 g/day (about 1.5 bowls of oats) modestly lowers LDL.'],
+ ['Omega-3 fish oil','⚠️ Mainly TG','Lowers TG at higher doses; little effect on LDL. Over-the-counter doses vary a lot — discuss with doctor.'],
+ ['Red yeast rice','⚠️ Caution','Contains monacolin K — chemically the same as the statin lovastatin, so it is effectively an unregulated statin. Quality varies; contaminated products in Japan (2024) were linked to kidney harm. Only with a doctor\'s OK.'],
+ ['Berberine','⚠️ Caution','Some trials show modest LDL & sugar drops, but it interacts with many medicines and causes GI upset. Not for pregnancy.'],
+ ['Bergamot, garlic, green tea extract','❓ Weak / mixed','Small or inconsistent effects. Green tea extract has liver-injury reports at high doses.'],
+ ['Niacin (B3) high-dose','❌ Not advised','Raises HDL on paper but trials showed no heart benefit and more side effects.']
+];
+$('#suppCards').innerHTML=supp.map(s=>`<div class="card"><h3>${s[0]}</h3><span class="ev">${s[1]}</span><div>${s[2]}</div></div>`).join('');
+
+/* ---------- HAWKER ---------- */
+const swaps=[['Kopi / teh (condensed milk)','Kopi-O kosong / teh siew dai'],['Nasi lemak with fried chicken','Nasi lemak, less rice, egg + ikan bilis, no extra sambal oil'],['Laksa / curry mee','Sliced fish bee hoon soup'],['Char kway teow','Yong tau foo (soup, not fried items)'],['Roti prata with curry','Thosai / chapati with dhal'],['Fried chicken rice','Steamed/roasted chicken rice, skin off, plain rice'],['Mee goreng','Mee soto / mee rebus (less gravy)'],['Bubble tea','Unsweetened soy milk or 0% sugar tea'],['Kuih with santan','Fresh fruit (papaya, guava, apple)'],['White bread kaya toast','Wholemeal toast + soft-boiled eggs'],['Fried snacks / goreng pisang','Unsalted nuts (30 g) or roasted chickpeas'],['Beer / alcohol','Sparkling water with lime'],['Fried rice','Economic rice: 2 veg + 1 lean protein, brown rice']];
+$('#swapList').innerHTML=swaps.map(s=>`<div class="swap"><span class="x">✗ ${s[0]}</span><span>➜</span><span class="y">✓ ${s[1]}</span></div>`).join('');
+
+/* ---------- DAILY TIPS ---------- */
+const tips=[
+ ['🥣','LDL','Start the day with a bowl of oats or barley.','About 3 g of oat beta-glucan daily helps pull LDL down.'],
+ ['🥜','LDL','Eat a handful (30 g) of unsalted nuts today.','Nuts add healthy fats and plant sterols that lower LDL.'],
+ ['🚶','Sugar','Walk 10 minutes right after lunch.','Muscles use the glucose straight away, flattening the spike.'],
+ ['☕','TG','Order kopi-O kosong or siew dai today.','Liquid sugar is the fastest TG and glucose raiser.'],
+ ['🐟','TG','Plan one oily fish meal today.','Omega-3s from fish lower triglycerides.'],
+ ['🫘','LDL','Swap meat for tofu or tempeh at one meal.','Soy protein in, saturated fat out — a double win.'],
+ ['🥦','Sugar','Eat your vegetables first at every meal.','Fibre first slows how fast carbs reach your blood.'],
+ ['🏋️','Sugar','Do 15 minutes of squats, push-ups or bands.','More muscle = more places to store glucose.'],
+ ['😴','Sugar','Get to bed 30 minutes earlier tonight.','Good sleep improves next-day insulin sensitivity.'],
+ ['🍚','Sugar','Make today\'s rice half brown, half white.','Lower GI and more fibre without a big taste change.'],
+ ['🫒','LDL','Cook with olive, canola or rice bran oil today.','Unsaturated oils lower LDL when they replace saturated fats.'],
+ ['🥥','LDL','Skip the extra santan gravy today.','Coconut milk is very high in saturated fat.'],
+ ['🍎','Sugar','Choose whole fruit instead of juice.','Fibre in whole fruit slows sugar; juice is a sugar shot.'],
+ ['🪜','HDL','Take the stairs at least 3 times today.','Short bursts of activity add up for HDL and sugar.'],
+ ['💧','Sugar','Drink water before each meal.','Helps with fullness and replaces sweet drinks.'],
+ ['🍺','TG','Make today alcohol-free.','Alcohol is turned into triglycerides in the liver.'],
+ ['🥄','LDL','Add a spoon of psyllium to water before dinner.','Soluble fibre binds cholesterol-rich bile in your gut.'],
+ ['🧘','Sugar','Take 5 minutes of slow breathing today.','Lower stress hormones help keep glucose steady.'],
+ ['🛒','LDL','Pick Healthier Choice Symbol items on your next shop.','Easy shortcut to lower saturated fat & sugar.'],
+ ['🍳','LDL','Steam, grill or air-fry instead of deep-frying.','Less oil and no reused-oil trans fats.'],
+ ['🍆','LDL','Add okra or brinjal to a meal.','Both are rich in sticky soluble fibre.'],
+ ['🥛','LDL','Try a plant-sterol yoghurt drink with breakfast.','~2 g sterols a day can lower LDL by 6–10%.'],
+ ['⏰','TG','Close the kitchen by 8:30 pm.','Late eating raises TG and morning sugar.'],
+ ['🏸','HDL','Book a game of pickleball, badminton or a swim.','Fun cardio is cardio you will keep doing.'],
+ ['📏','Sugar','Measure your waist today.','Asian targets: men < 90 cm, women < 80 cm.'],
+ ['🍪','LDL','Skip pastries and puffs today.','They can hide saturated and trans fats.'],
+ ['🫛','LDL','Add beans, dhal or chickpeas to a meal.','Legumes lower LDL and keep sugar steady.'],
+ ['📵','Sugar','Stand or walk during one phone call.','Breaking up sitting helps glucose control.'],
+ ['🧂','TG','Ask for sauce on the side.','Gravy hides a lot of fat and sugar.'],
+ ['👨‍👩‍👧','HDL','Invite a family member on an evening walk.','Habits stick better as a team.'],
+ ['☕','LDL','If you brew coffee, use a paper filter.','Unfiltered coffee contains cafestol, which raises LDL.'],
+ ['🍠','Sugar','Eat leftover cooled rice or potatoes reheated.','Cooling creates resistant starch with a gentler sugar rise.'],
+ ['🥚','LDL','Breakfast idea: wholemeal toast + soft-boiled eggs.','Swaps kaya-butter toast for protein and fibre.'],
+ ['🍵','Sugar','Swap bubble tea for unsweetened green tea.','Saves up to ~10 teaspoons of sugar.'],
+ ['📊','All','Log your latest blood test in My Numbers.','What gets measured gets managed.'],
+ ['🧠','All','Pick ONE habit from the 12-week plan and start it today.','Small, consistent wins beat big bursts.']
+];
+const dayIdx=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%tips.length;
+let tipI=dayIdx;
+function showTip(){const t=tips[tipI];$('#tipEmoji').textContent=t[0];$('#tipCat').textContent='Targets: '+t[1];$('#tipText').textContent=t[2];$('#tipWhy').textContent=t[3];$('#tipNum').textContent=`Tip ${tipI+1} of ${tips.length}`+(tipI===dayIdx?' · today\'s tip':'')}
+$('#nextTip').onclick=()=>{tipI=(tipI+1)%tips.length;showTip()};
+$('#prevTip').onclick=()=>{tipI=(tipI-1+tips.length)%tips.length;showTip()};
+showTip();
+
+const daily=['🥣 One soluble-fibre food (oats, barley, beans, psyllium)','🥜 30 g nuts or a soy food','🚶 30+ min movement incl. a post-meal walk','🥤 Zero sugary drinks','😴 7+ hours sleep'];
+const dKey='chol_daily_'+new Date().toISOString().slice(0,10);
+function renderDaily(){const st=store.get(dKey,[]);$('#dailyList').innerHTML=daily.map((d,i)=>`<label class="week ${st[i]?'done':''}" style="margin:6px 0"><input type="checkbox" ${st[i]?'checked':''} onchange="tDaily(${i},this.checked)"><span>${d}</span></label>`).join('')+`<div class="hint">${st.filter(Boolean).length}/5 done today — resets daily.</div>`}
+window.tDaily=(i,v)=>{const st=store.get(dKey,[]);st[i]=v;store.set(dKey,st);renderDaily()};
+renderDaily();
+
+
+/* ---------- SHOP ---------- */
+const shop=[
+ {cat:'🥛 Cholesterol-lowering dairy',hit:'LDL',items:[
+  ['Marigold HL Milk – Plant Sterols','1 glass with a meal daily. Sterols block cholesterol absorption.'],
+  ['Magnolia Cholest Care (plant stanol milk)','Aim for ~2 g sterol/stanol a day in total, with meals.'],
+  ['Anlene Gold Cholestopro / Nestlé Omega Plus ActiCol','Powder options with plant sterols. Check the sugar per serving.'],
+  ['Unsweetened soy milk (e.g. Nutrisoy / Vitasoy no-sugar)','Soy protein plus zero added sugar.']]},
+ {cat:'🌾 Soluble fibre & wholegrains',hit:'LDL + Sugar',items:[
+  ['Rolled / instant oats (FairPrice, Quaker)','Plain, not "3-in-1" sachets. About 1.5 bowls gives ~3 g beta-glucan.'],
+  ['Oat bran (e.g. BioGreen organic oat bran)','Stir into oats, yoghurt or soy milk for extra beta-glucan.'],
+  ['Pearl barley','Barley drink (unsweetened) or add to soups and rice.'],
+  ['Psyllium husk / isabgol','1 tsp–1 tbsp in a full glass of water before meals. Keep 2 h apart from medicines.'],
+  ['Brown rice / mixed-grain rice (HCS)','Start 50/50 with white rice.'],
+  ['Wholemeal bread & wholegrain bee hoon/noodles (HCS)','Look for the "Higher in Wholegrains" symbol.']]},
+ {cat:'🫘 Plant protein & legumes',hit:'LDL',items:[
+  ['Firm tofu, tau kwa, tempeh','2–3 meat-free meals a week.'],
+  ['Edamame (frozen)','Quick snack: soy protein + fibre.'],
+  ['Dhal, chickpeas, red/black beans (dry or canned, low-salt)','Curries, soups, salads.'],
+  ['Unsweetened soy/oat yoghurt','Base for overnight oats.']]},
+ {cat:'🥜 Nuts & seeds',hit:'LDL + HDL',items:[
+  ['Unsalted almonds, walnuts, peanuts','30 g a day (a small handful). Pre-portion them.'],
+  ['Chia seeds & ground flaxseed','Soluble fibre + plant omega-3. Add a spoon to oats.'],
+  ['Natural peanut/almond butter (no added sugar/palm oil)','Check the ingredients list: just nuts (+ salt).']]},
+ {cat:'🐟 Fish & lean protein',hit:'TG',items:[
+  ['Fresh/frozen salmon, saba (mackerel), ikan kembung, sardines','Oily fish 2x a week.'],
+  ['Canned sardines/tuna/salmon in water or tomato','Cheap omega-3. Skip the ones canned in oil.'],
+  ['Skinless chicken breast/thigh','Instead of processed meats.'],
+  ['Eggs','1 a day is fine for most people. Boil or poach them.']]},
+ {cat:'🫒 Cooking oils & spreads',hit:'LDL',items:[
+  ['Canola, olive, rice bran or peanut oil (HCS)','Swap out palm oil, ghee, butter and shortening.'],
+  ['Light coconut milk / low-fat evaporated milk / yoghurt','For curries: replace part or all of the santan.'],
+  ['Spray oil + air-fryer friendly items','Cut oil without giving up crispiness.']]},
+ {cat:'🥦 Fresh produce',hit:'LDL + Sugar',items:[
+  ['Okra (ladies\' fingers), brinjal','Sticky soluble fibre.'],
+  ['Broccoli, kai lan, spinach, xiao bai cai','Fill half your plate.'],
+  ['Apples, pears, oranges, guava, berries','Whole fruit, not juice. 2 servings a day.'],
+  ['Avocado','Healthy fats, good on toast instead of butter/kaya.'],
+  ['Garlic, onion, ginger, herbs','Flavour without salt or fat.']]},
+ {cat:'🥤 Drinks & snacks',hit:'TG + Sugar',items:[
+  ['Unsweetened green tea / plain teas','Replace sweet canned drinks.'],
+  ['Sparkling water','Swap for soft drinks and beer.'],
+  ['Kopi-O / teh-O sachets with "no sugar" (or plain coffee)','For paper-filtered coffee, use drip bags.'],
+  ['Plain air-popped popcorn, roasted chickpeas, seaweed (low-salt)','Crunchy snacks without the fried oils.']]},
+ {cat:'🚫 Leave on the shelf',hit:'Avoid',items:[
+  ['3-in-1 coffee/cereal sachets','High in sugar, and many use a hydrogenated creamer.'],
+  ['Instant noodles (fried), curry puffs, pastries','Saturated & trans fats.'],
+  ['Luncheon meat, sausages, bacon','Saturated fat + salt.'],
+  ['Juices, bubble-tea kits, sweetened soy/barley drinks','Liquid sugar raises TG fast.'],
+  ['Biscuits & cream crackers with palm oil/shortening','Check saturated fat per 100 g.']]}
+];
+function renderShop(){
+  const st=store.get('chol_shop',{});let n=0,tot=0;
+  $('#shopCards').innerHTML=shop.map((c,ci)=>`<div class="card"><h3>${c.cat}</h3><span class="ev">Helps: ${c.hit}</span>${c.items.map((it,ii)=>{const k=ci+'_'+ii;tot++;if(st[k])n++;return `<label class="week ${st[k]?'done':''}" style="margin:8px 0"><input type="checkbox" ${st[k]?'checked':''} onchange="tShop('${k}',this.checked)"><div><b>${it[0]}</b><div class="hint" style="margin:0">${it[1]}</div></div></label>`}).join('')}</div>`).join('');
+  $('#shopCount').textContent=`${n} of ${tot} in basket`;
+}
+window.tShop=(k,v)=>{const st=store.get('chol_shop',{});st[k]=v;store.set('chol_shop',st);renderShop()};
+$('#shopClear').onclick=()=>{store.set('chol_shop',{});renderShop()};
+renderShop();
+
+/* ---------- PLAN ---------- */
+const weeks=[
+ ['Baseline','Get a fasting lipid panel + glucose/HbA1c. Measure waist & weight. Log them.'],
+ ['Kill liquid sugar','No sweetened drinks. Kosong/siew dai only. Water as default.'],
+ ['Fibre breakfast','Oats/barley breakfast 5+ days. Add psyllium if needed.'],
+ ['Walk after meals','10–15 min walk after dinner (and lunch if you can).'],
+ ['Oil & santan swap','Cook with plant oils; choose soupy, non-santan hawker dishes.'],
+ ['Nuts & soy daily','30 g nuts daily; 3 soy meals per week.'],
+ ['Strength x2','Two 20-min strength sessions per week.'],
+ ['Rice reset','50/50 brown-white rice; smaller carb portions; veg first.'],
+ ['Fish x2 + sterols','Oily fish twice weekly; add a plant-sterol product daily.'],
+ ['Sleep & stress','Fixed bedtime, 7–8 h; 5 min breathing daily.'],
+ ['Alcohol & late eating','Alcohol-free week; kitchen closes 3 h before bed.'],
+ ['Retest & review','Repeat blood test. Compare in My Numbers. Keep what worked; discuss results with your doctor.']
+];
+function renderPlan(){
+  const st=store.get('chol_plan',[]);const n=st.filter(Boolean).length;
+  $('#prog').style.width=(n/weeks.length*100)+'%';$('#progTxt').textContent=`${n} of ${weeks.length} weeks done`;
+  $('#weeks').innerHTML=weeks.map((w,i)=>`<label class="card week ${st[i]?'done':''}"><input type="checkbox" ${st[i]?'checked':''} onchange="tPlan(${i},this.checked)"><div><h3>Week ${i+1}: ${w[0]}</h3><div>${w[1]}</div></div></label>`).join('');
+}
+window.tPlan=(i,v)=>{const st=store.get('chol_plan',[]);st[i]=v;store.set('chol_plan',st);renderPlan()};
+$('#resetPlan').onclick=()=>{store.set('chol_plan',[]);renderPlan()};
+renderPlan();
+</script>
+</body>
+</html>
